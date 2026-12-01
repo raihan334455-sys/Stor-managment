@@ -244,7 +244,8 @@ export const Header: React.FC<HeaderProps> = ({
   const currentTabInfo = TAB_LABELS[activeTab] || { en: 'Overview', bn: 'ড্যাশবোর্ড' };
 
   return (
-    <header className="w-full shrink-0 sticky top-0 z-30 no-print select-none bg-gradient-to-r from-[#091f46] via-[#0d3577] to-[#0b56b8] text-white border-b border-[#164a94] shadow-sm">
+    <>
+      <header className="w-full shrink-0 sticky top-0 z-30 no-print select-none bg-gradient-to-r from-[#091f46] via-[#0d3577] to-[#0b56b8] text-white border-b border-[#164a94] shadow-sm">
       {/* Default Admin PIN Security Warning Banner */}
       {requiresPinChange && (
         <div className="bg-amber-50 border-b border-amber-200 px-3 sm:px-6 py-2">
@@ -745,11 +746,12 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
       </div>
+      </header>
 
       {/* User Switch Modal */}
       {showUserModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 max-w-md w-full max-h-[92vh] overflow-y-auto text-slate-800 space-y-4">
+          <div className="pos-modal-enter bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 max-w-md w-full max-h-[92vh] overflow-y-auto text-slate-800 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <UserCheck className="w-5 h-5 text-emerald-600" />
@@ -1064,6 +1066,6 @@ export const Header: React.FC<HeaderProps> = ({
       {showFirestoreModal && (
         <QuickCloudSyncModal onClose={() => setShowFirestoreModal(false)} />
       )}
-    </header>
+    </>
   );
 };
